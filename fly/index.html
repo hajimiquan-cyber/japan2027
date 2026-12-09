@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>冬日关西 · 富士 · 东京 — 3D 滚动飞行攻略</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
@@ -926,7 +927,7 @@ body {
 
 <div class="load-status" id="loadStatus">
   <span class="load-dot"></span>
-  <span id="loadText">准备航拍帧…</span>
+  <span id="loadText">正在加载画面 0%</span>
 </div>
 
 <div id="dayBanner" aria-live="polite">
@@ -1185,74 +1186,109 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
   }
 
   // ---------------------------------------------------------------------------
-  // Progressive Lo-Res + Sliding Window Hi-Res (+/-120 frames) Frame Manager
-  // Uses Image + optional createImageBitmap (with ImageBitmap.close() eviction)
-  // and falls back seamlessly on file:// offline mode!
+  // Priority Lo-Res + Sliding Window Hi-Res Frame Manager (TASK10)
+  // - Startup: hi frame 1 + first 120 lo frames, then background stride fill
+  // - Every rAF: prioritize lo frames around current frame (ahead 90, behind 30)
+  // - Idle slots: fill whole timeline in stride order (8 -> 4 -> 2 -> 1)
+  // - Max 6 concurrent requests; never duplicate in-flight requests
   // ---------------------------------------------------------------------------
   const loCache = new Array(TOTAL + 1).fill(null);
+  const loState = new Uint8Array(TOTAL + 1); // 0=idle, 1=loading, 2=loaded, 3=error
   const hiCache = new Map(); // frameNum -> { source, isBitmap, img }
   const hiLoading = new Set();
-  const HI_WINDOW = 120;
-  const HI_EVICT = 144;
-  let loLoadedCount = 0;
-  let supportsBitmap = typeof window.createImageBitmap === "function";
+  const hiFailed = new Set();
+  const HI_WINDOW = 36;
+  const HI_EVICT = 48;
+  const MAX_CONCURRENCY = 6;
+  const INITIAL_LO_COUNT = Math.min(120, TOTAL);
+  const PRIORITY_AHEAD = 90;
+  const PRIORITY_BEHIND = 30;
+  const HI_MAX_SLOTS = 2;
 
-  function loadLoFrame(fnum) {
-    return new Promise(function (resolve) {
-      if (loCache[fnum]) { resolve(); return; }
-      const img = new Image();
-      img.decoding = "async";
-      img.onload = function () {
-        img.decode().catch(function () {});
-        loCache[fnum] = img;
-        loLoadedCount++;
-        updateLoadBadge();
-        resolve();
-      };
-      img.onerror = function () {
-        loLoadedCount++;
-        updateLoadBadge();
-        resolve();
-      };
-      img.src = "frames/lo/" + pad4(fnum) + ".jpg";
-    });
-  }
+  let loInFlight = 0;
+  let loLoadedCount = 0;
+  let initialLoDone = 0;
+  let firstHiStarted = false;
+  let firstHiDone = false;
+  let priorityFrame = 1;
+  let scrollDir = 1;
+  let lastDirFrame = 1;
+  let hiWindowCenter = 1;
+  let initialCursor = 1;
+  let bgCursor = 0;
+
+  // Precompute background stride fill order: every 8 -> every 4 -> every 2 -> all
+  const bgOrder = [];
+  (function buildBgOrder() {
+    const seen = new Uint8Array(TOTAL + 1);
+    const strides = [8, 4, 2, 1];
+    for (let s = 0; s < strides.length; s++) {
+      const step = strides[s];
+      for (let f = 1; f <= TOTAL; f += step) {
+        if (!seen[f]) {
+          seen[f] = 1;
+          bgOrder.push(f);
+        }
+      }
+      if (step === 8 && !seen[TOTAL]) {
+        seen[TOTAL] = 1;
+        bgOrder.push(TOTAL);
+      }
+    }
+  })();
 
   function updateLoadBadge() {
     if (loLoadedCount >= TOTAL) {
-      loadTextEl.textContent = "全部 " + TOTAL + " 帧就绪";
+      loadTextEl.textContent = "正在加载画面 100%";
       loadStatusEl.classList.add("is-done");
     } else {
-      const pct = Math.min(99, Math.round((loLoadedCount / TOTAL) * 100));
-      loadTextEl.textContent = "预加载低清帧 " + pct + "%";
+      const pct = Math.min(99, Math.floor((loLoadedCount / TOTAL) * 100));
+      loadTextEl.textContent = "正在加载画面 " + pct + "%";
     }
   }
 
-  // Preload all lo-res frames in clean concurrent waves (first 24 immediately for instant start)
-  (function startLoPreload() {
-    const order = [];
-    for (let i = 1; i <= TOTAL; i++) order.push(i);
-    let cursor = 0;
-    const CONCURRENCY = 8;
-    function pump() {
-      if (cursor >= order.length) return;
-      const fnum = order[cursor++];
-      loadLoFrame(fnum).then(pump);
-    }
-    for (let c = 0; c < CONCURRENCY; c++) pump();
-  })();
+  function startLoFrame(fnum) {
+    if (fnum < 1 || fnum > TOTAL) return false;
+    if (loState[fnum] !== 0) return false;
+    loState[fnum] = 1;
+    loInFlight++;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = function () {
+      img.decode().catch(function () {});
+      loCache[fnum] = img;
+      loState[fnum] = 2;
+      loInFlight--;
+      loLoadedCount++;
+      if (fnum <= INITIAL_LO_COUNT) initialLoDone++;
+      updateLoadBadge();
+      pumpLoader();
+    };
+    img.onerror = function () {
+      loState[fnum] = 3;
+      loInFlight--;
+      loLoadedCount++;
+      if (fnum <= INITIAL_LO_COUNT) initialLoDone++;
+      updateLoadBadge();
+      pumpLoader();
+    };
+    img.src = "frames/lo/" + pad4(fnum) + ".jpg";
+    return true;
+  }
 
   function requestHiFrame(fnum) {
-    if (fnum < 1 || fnum > TOTAL) return;
-    if (hiCache.has(fnum) || hiLoading.has(fnum)) return;
+    if (fnum < 1 || fnum > TOTAL) return false;
+    if (hiCache.has(fnum) || hiLoading.has(fnum) || hiFailed.has(fnum)) return false;
     hiLoading.add(fnum);
     const img = new Image();
     img.decoding = "async";
     img.onload = function () {
       hiLoading.delete(fnum);
+      if (fnum === 1) firstHiDone = true;
       // If already scrolled far away while loading, discard immediately
       if (Math.abs(fnum - Math.round(targetFrame)) > HI_EVICT) {
         img.src = "";
+        pumpLoader();
         return;
       }
       // Decode off the main thread before first draw (avoids scroll-time jank, works on file://)
@@ -1263,15 +1299,21 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
         }
         hiCache.set(fnum, { source: img, isBitmap: false, img: img });
       });
+      pumpLoader();
     };
     img.onerror = function () {
       hiLoading.delete(fnum);
+      hiFailed.add(fnum);
+      if (fnum === 1) firstHiDone = true;
+      pumpLoader();
     };
     img.src = "frames/hi/" + pad4(fnum) + ".jpg";
+    return true;
   }
 
   function syncHiWindow(centerFrame) {
     const c = Math.max(1, Math.min(TOTAL, Math.round(centerFrame)));
+    hiWindowCenter = c;
     // Evict distant hi-res frames & release GPU/RAM via ImageBitmap.close()
     hiCache.forEach(function (entry, fnum) {
       if (Math.abs(fnum - c) > HI_EVICT) {
@@ -1284,11 +1326,124 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
         hiCache.delete(fnum);
       }
     });
-    // Request closest frames first inside +/-40 window
-    for (let d = 0; d <= HI_WINDOW; d++) {
-      if (c + d <= TOTAL) requestHiFrame(c + d);
-      if (d > 0 && c - d >= 1) requestHiFrame(c - d);
+  }
+
+  // Directional priority window around current frame: ahead 90, behind 30 (3:1 outward bias)
+  function pickNextPriorityLo() {
+    const cur = priorityFrame;
+    if (loState[cur] === 0) return cur;
+    const dir = scrollDir >= 0 ? 1 : -1;
+    for (let k = 1; k <= PRIORITY_BEHIND; k++) {
+      const a1 = cur + dir * (3 * k - 2);
+      if (a1 >= 1 && a1 <= TOTAL && loState[a1] === 0) return a1;
+      const a2 = cur + dir * (3 * k - 1);
+      if (a2 >= 1 && a2 <= TOTAL && loState[a2] === 0) return a2;
+      const a3 = cur + dir * (3 * k);
+      if (a3 >= 1 && a3 <= TOTAL && loState[a3] === 0) return a3;
+      const b = cur - dir * k;
+      if (b >= 1 && b <= TOTAL && loState[b] === 0) return b;
     }
+    for (let a = 3 * PRIORITY_BEHIND + 1; a <= PRIORITY_AHEAD; a++) {
+      const f = cur + dir * a;
+      if (f >= 1 && f <= TOTAL && loState[f] === 0) return f;
+    }
+    return 0;
+  }
+
+  function pickNextInitialLo() {
+    while (initialCursor <= INITIAL_LO_COUNT) {
+      const f = initialCursor;
+      if (loState[f] === 0) return f;
+      initialCursor++;
+    }
+    return 0;
+  }
+
+  function pickNextBgLo() {
+    while (bgCursor < bgOrder.length) {
+      const f = bgOrder[bgCursor];
+      if (loState[f] === 0) return f;
+      bgCursor++;
+    }
+    return 0;
+  }
+
+  let fastScroll = false;
+
+  function pickNextHi() {
+    if (fastScroll) return 0;
+    const c = hiWindowCenter;
+    for (let d = 0; d <= HI_WINDOW; d++) {
+      const fPlus = c + d;
+      if (fPlus <= TOTAL && !hiCache.has(fPlus) && !hiLoading.has(fPlus) && !hiFailed.has(fPlus)) return fPlus;
+      if (d > 0) {
+        const fMinus = c - d;
+        if (fMinus >= 1 && !hiCache.has(fMinus) && !hiLoading.has(fMinus) && !hiFailed.has(fMinus)) return fMinus;
+      }
+    }
+    return 0;
+  }
+
+  function pumpLoader() {
+    while (loInFlight + hiLoading.size < MAX_CONCURRENCY) {
+      // 1. First screen: hi-res frame 1 immediately on open
+      if (!firstHiStarted) {
+        firstHiStarted = true;
+        if (requestHiFrame(1)) continue;
+      }
+
+      // 2. Current position directional priority window (ahead 90, behind 30)
+      const prioLo = pickNextPriorityLo();
+      if (prioLo > 0) {
+        startLoFrame(prioLo);
+        continue;
+      }
+
+      // 3. First screen: first 120 lo-res frames before background fill
+      const initLo = pickNextInitialLo();
+      if (initLo > 0) {
+        startLoFrame(initLo);
+        continue;
+      }
+
+      // Wait for first-screen batch (hi #1 + lo 1..120) to complete before background fill
+      if (!firstHiDone || initialLoDone < INITIAL_LO_COUNT) {
+        break;
+      }
+
+      // 4. Idle slots: background stride fill (8 -> 4 -> 2 -> 1) + up to 2 hi-res slots
+      const bgLo = pickNextBgLo();
+      if (bgLo > 0) {
+        if (hiLoading.size < HI_MAX_SLOTS) {
+          const nextHi = pickNextHi();
+          if (nextHi > 0) {
+            requestHiFrame(nextHi);
+            continue;
+          }
+        }
+        startLoFrame(bgLo);
+        continue;
+      }
+
+      // 5. All lo-res loaded: fill hi-res window around current position
+      const nextHiOnly = pickNextHi();
+      if (nextHiOnly > 0) {
+        requestHiFrame(nextHiOnly);
+        continue;
+      }
+
+      break;
+    }
+  }
+
+  function updateLoPriority(frameFloat) {
+    const cur = Math.max(1, Math.min(TOTAL, Math.round(frameFloat)));
+    if (Math.abs(frameFloat - lastDirFrame) >= 0.5) {
+      scrollDir = frameFloat >= lastDirFrame ? 1 : -1;
+      lastDirFrame = frameFloat;
+    }
+    priorityFrame = cur;
+    pumpLoader();
   }
 
   let hiMix = 0;
@@ -1296,9 +1451,16 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
   function getLoSource(fnum) {
     const lo = loCache[fnum];
     if (lo && lo.complete && lo.naturalWidth > 0) return lo;
-    for (let d = 1; d <= 16; d++) {
-      if (fnum - d >= 1 && loCache[fnum - d]) return loCache[fnum - d];
-      if (fnum + d <= TOTAL && loCache[fnum + d]) return loCache[fnum + d];
+    const maxDist = Math.max(fnum - 1, TOTAL - fnum);
+    for (let d = 1; d <= maxDist; d++) {
+      if (fnum - d >= 1) {
+        const prev = loCache[fnum - d];
+        if (prev && prev.complete && prev.naturalWidth > 0) return prev;
+      }
+      if (fnum + d <= TOTAL) {
+        const next = loCache[fnum + d];
+        if (next && next.complete && next.naturalWidth > 0) return next;
+      }
     }
     return null;
   }
@@ -1306,14 +1468,7 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
   function getBestSource(fnum) {
     const hi = hiCache.get(fnum);
     if (hi && hi.source) return hi.source;
-    const lo = loCache[fnum];
-    if (lo && lo.complete && lo.naturalWidth > 0) return lo;
-    // Fallback to nearest loaded frame so canvas never flashes black
-    for (let d = 1; d <= 16; d++) {
-      if (fnum - d >= 1 && loCache[fnum - d]) return loCache[fnum - d];
-      if (fnum + d <= TOTAL && loCache[fnum + d]) return loCache[fnum + d];
-    }
-    return null;
+    return getLoSource(fnum);
   }
 
   // ---------------------------------------------------------------------------
@@ -1721,16 +1876,20 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
       }
     }
 
+    // While the user is flicking through many frames, stay on the light low-res set;
+    // load and fade in high-res only once the camera has (nearly) caught up.
+    fastScroll = Math.abs(targetFrame - displayFrame) > 2.5;
     const roundedTarget = Math.round(targetFrame);
-    if (Math.abs(roundedTarget - lastHiSyncFrame) >= 3) {
+    if (!fastScroll && Math.abs(roundedTarget - lastHiSyncFrame) >= 3) {
       lastHiSyncFrame = roundedTarget;
       syncHiWindow(roundedTarget);
     }
+    updateLoPriority(targetFrame);
 
     // Redraw whenever frame moves or periodically while hi-res frames finish decoding
     const fA = Math.max(1, Math.min(TOTAL, Math.floor(displayFrame)));
     const fB = Math.min(TOTAL, fA + 1);
-    const hiOk = hiCache.has(fA) && (displayFrame - fA <= 0.01 || hiCache.has(fB));
+    const hiOk = !fastScroll && hiCache.has(fA) && (displayFrame - fA <= 0.01 || hiCache.has(fB));
     const hiTarget = hiOk ? 1 : 0;
     const hiMoving = Math.abs(hiTarget - hiMix) > 0.005;
     hiMix = hiMoving ? hiMix + (hiTarget - hiMix) * 0.18 : hiTarget;
@@ -1774,6 +1933,7 @@ const FLY_DATA = {"totalFrames":3109,"frameW":720,"frameH":1440,"totalFareJpy":2
   // Init
   resizeCanvas();
   syncHiWindow(1);
+  pumpLoader();
   window.addEventListener("resize", resizeCanvas);
   window.requestAnimationFrame(tick);
 })();
