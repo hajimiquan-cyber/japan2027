@@ -1652,7 +1652,7 @@ const G3D_DATA = {"totalFareJpy":29154,"totalFareCny":1207,"perPersonFareJpy":28
     }
 
     const timeoutPromise = new Promise(function (_resolve, reject) {
-      setTimeout(function () { reject(new Error("maps3d load timeout (8s)")); }, 8000);
+      setTimeout(function () { reject(new Error("maps3d load timeout (30s)")); }, 30000);
     });
 
     try {
