@@ -1,0 +1,588 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//JP2027 Execution Guide//CN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:日本 2027（关西关东四人八日）
+X-WR-TIMEZONE:Asia/Tokyo
+BEGIN:VTIMEZONE
+TZID:Asia/Tokyo
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:JST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:step-d01_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T083000
+DTEND;TZID=Asia/Tokyo:20270116T143000
+SUMMARY:[D01] 新加坡朋友先到关西：寄存行李 + 上午自由逛吃
+LOCATION:東横INN大阪なんば 大阪府大阪市中央区難波2-3-9
+DESCRIPTION:新加坡组（1人）早班落地：酷航（T1）下机 → Visit Japan Web 二维码过入境与海关 → 乘南海电铁空港急行直达难波 → 步行至东横 INN 大阪难波前台免费寄存行李 → 11:00 可先去近铁难波站内吃浪花面次郎（890円），或逛黑门市场、难波 Parks 喝咖啡休息，等 15:00 入住与香港组汇合。\n提示：进近铁站吃浪花面次郎需买 180円入场券，点单出示可获等价返券。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d01_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T133000
+DTEND;TZID=Asia/Tokyo:20270116T153000
+SUMMARY:[D01] 香港三人落地关西机场 → 入境海关 → 乘南海电铁赴难波
+LOCATION:関西国際空港 大阪府泉佐野市泉州空港北1
+DESCRIPTION:香港组（3人）落地流程：乐桃 Peach 落地 T2（需乘免费接驳巴 10 分钟到 Aeroplaza / 铁路站），香港航空落地 T1（直接步行到铁路站）→ 出示 Visit Japan Web 二维码过入境审查、取行李、过海关 → 刷 Suica/ICOCA 坐南海电铁空港急行（970円≈¥40，45 分钟）直达难波站；想舒服对号入座可选 rapi:t 特急（电子票 1\,410円≈¥58，34–38 分钟）。\n提示：安卓非日版手机无法用 Google 钱包开 Suica，落地关西空港站 JR 绿色售票机直接买实体 ICOCA（含 500円押金）。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d01_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T154500
+DTEND;TZID=Asia/Tokyo:20270116T164500
+SUMMARY:[D01] 东横 INN 办理入住 + 四人正式汇合
+LOCATION:東横INN大阪なんば 大阪府大阪市中央区難波2-3-9
+DESCRIPTION:四人在东横 INN 大阪难波汇合，出示 4 本护照办理 2 间房入住（15:00 起可办），整理轻装、换上外套、确认日本流量卡与 Suica 余额。\n提示：酒店离道顿堀仅步行 5–6 分钟，贵重物品和多余行李留房内，轻装出门。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d01_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T170000
+DTEND;TZID=Asia/Tokyo:20270116T213000
+SUMMARY:[D01] 道顿堀 & 心斋桥打卡 + 大阪烧、章鱼烧、贝类拉面
+LOCATION:道頓堀 グリコサイン 大阪府大阪市中央区道頓堀1
+DESCRIPTION:走路去道顿堀和心斋桥，17:15 错峰先排美津の吃山芋大阪烧（周六 11:00–22:00，L.O. 21:00；人多换 4 人更好坐的味乃家本店），饭后打卡格力高广告牌、逛心斋桥筋，顺手买わなか四味章鱼烧，夜宵可去近铁站吃浪花面次郎黄金贝拉面。\n提示：周六晚道顿堀人多，4 人若想少等位可直接选味乃家本店或两两拆桌。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d02_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270117T081500
+DTEND;TZID=Asia/Tokyo:20270117T091500
+SUMMARY:[D02] 难波出发 → 淀屋桥换乘京阪电车赴伏见稻荷
+LOCATION:伏見稲荷駅 京都府京都市伏見区深草一ノ坪町
+DESCRIPTION:07:30 吃完酒店免费早餐，08:15 从难波坐大阪地铁御堂筋线到淀屋桥（3站，240円），站内换乘京阪电车（480円，合计约 720円≈¥30，全程约 55 分钟）直达伏见稻荷站。\n提示：注意：京阪「特急」不停伏见稻荷站！坐「急行」或「准急」直达，或坐特急到「丹波桥」同月台换普通/准急。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d02_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270117T092000
+DTEND;TZID=Asia/Tokyo:20270117T111500
+SUMMARY:[D02] 伏见稻荷大社 · 千本鸟居
+LOCATION:伏見稲荷大社 京都府京都市伏見区深草薮之内町68
+DESCRIPTION:伏见稻荷大社免费全天开放。门口千本鸟居入口人最多，往山上多走 15 分钟到「奥社奉拜所」乃至「四ツ辻」观景台，人就少了，拍照非常出片。\n提示：不用爬到山顶（往返需 2 小时），走到「四ツ辻」即可俯瞰京都并原路折返。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d02_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270117T113000
+DTEND;TZID=Asia/Tokyo:20270117T130000
+SUMMARY:[D02] 京阪北上至祇园四条 / 清水五条 → 午餐（纪州鸭拉面 / かつくら猪排）
+LOCATION:Gion Duck Noodles 京都府京都市東山区祇園北側329
+DESCRIPTION:从伏见稻荷坐京阪电车 8 分钟到祇园四条，先错峰吃午餐：Gion Duck Noodles（11:00 开门，周日营业）或四人宽敞好坐的名代猪排 かつくら 三条本店（11:00–21:00 无休）。\n提示：Gion Duck Noodles 为吧台小店，4 人若不想久等可直接去 かつくら 三条本店。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d02_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270117T131500
+DTEND;TZID=Asia/Tokyo:20270117T164500
+SUMMARY:[D02] 清水寺 → 二年坂 · 三年坂 → 八坂神社 → 花见小路 + 抹茶下午茶
+LOCATION:清水寺 京都府京都市東山区清水1-294
+DESCRIPTION:打车（4 人平摊约 1\,000円省掉上坡体力！）或步行上清水寺（门票 500円，06:00–18:00），顺坡下行逛清水坂、三年坂、二年坂（途中买清水京あみ抹茶泡芙）→ 八坂神社 → 花见小路，歇脚去百年茶铺茶寮都路里吃抹茶芭菲。\n提示：4 个人从祇园四条打出租车到清水寺五条坂/茶碗坂口约 1\,000–1\,200円（每人仅 ¥10–12），省 25 分钟大上坡，然后一路轻松下坡走回祇园！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d02_s05@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270117T170000
+DTEND;TZID=Asia/Tokyo:20270117T203000
+SUMMARY:[D02] 鸭川黄昏散步 → 先斗町 / 四条乌丸吃和牛寿喜烧 → 乘京阪回大阪
+LOCATION:大衆すき焼き 北斗 四条烏丸店 京都府京都市中京区錦小路通烏丸西入占出山町312
+DESCRIPTION:17:10 日落前后在鸭川边散步看华灯初上，17:30 准点去大衆すき焼き 北斗 四条乌丸店（周日 17:00–23:00，无休，建议提前订位）吃一人一锅黑毛和牛寿喜烧（1\,958円起），或去 1928 年老铺名代キムラ（仅收现金）。饭后坐京阪电车回淀屋桥换御堂筋线返回难波酒店。\n提示：回大阪时从四条乌丸步行约 12 分钟到京阪祇园四条站，或坐阪急京都线（乌丸→大阪梅田，410円）换御堂筋线回难波，视体力和位置二选一。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d03_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270118T072000
+DTEND;TZID=Asia/Tokyo:20270118T075000
+SUMMARY:[D03] 难波出发 → 西九条换 JR 梦咲线抵达环球影城
+LOCATION:ユニバーサルシティ駅 大阪府大阪市此花区島屋6-2
+DESCRIPTION:06:45 吃酒店早饭，07:20 从阪神大阪难波站坐阪神难波线到西九条（220円，8 分钟），出闸同站换 JR 梦咲线（ゆめ咲線）到 Universal City 站（180円，5 分钟），全程约 25 分钟、合计 400円。\n提示：西九条站阪神与 JR 分属两家公司，需先出阪神闸机再进 JR 闸机，全程刷同一张 Suica/ICOCA 即可。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d03_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270118T075000
+DTEND;TZID=Asia/Tokyo:20270118T084500
+SUMMARY:[D03] 安检排队入园 + USJ App 绑定四人门票抢任天堂整理券
+LOCATION:ユニバーサル・スタジオ・ジャパン 大阪府大阪市此花区桜島2-1-33
+DESCRIPTION:实操 4 步（进闸前就打开 App）：① 淡季周一官方标称 09:00 开园但常提前 30–45 分钟放行，07:50 到闸口排队最稳；② 提前把 4 张门票二维码在同一台手机的 USJ 官方 App 里「注册入场券（Register Park Passes）」全部扫进去并分别命名（A/B/C/D）；③ 刷票通过闸机进入园区瞬间，立刻点「区域定时入场券（Area Timed Entry eTicket）」→ 选 SUPER NINTENDO WORLD → 勾选全部 4 人 → 选最早或 10:00 前场次确认；④ 若开园刚进场园区尚未启动整理券管控，可趁免券直接冲进去！\n提示：一定要把 4 个人绑在同一部手机的 App 里一起抢整理券，否则分别抢容易分到不同入场时段！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d03_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270118T090000
+DTEND;TZID=Asia/Tokyo:20270118T183000
+SUMMARY:[D03] 全天刷园顺序：任天堂世界 → 哈利波特 → 飞天翼龙 → 小黄人夜景
+LOCATION:スーパー・ニンテンドー・ワールド 大阪府大阪市此花区桜島2-1-33
+DESCRIPTION:① 马力欧 · 大金刚② 哈利波特③ 飞天翼龙④ 小黄人 · 夜景一进任天堂世界先扫奇诺比奥咖啡厅门口二维码拿号，或中午转场去哈利波特区三把扫帚（现场排队，建议 11:30 错峰）合点 4 人烤肉拼盘 + 热黄油啤酒。下午刷飞天翼龙、好莱坞美梦、小黄人，傍晚看霍格沃茨城堡夜景后出园。\n提示：单人通道（Single Rider）能大幅省排队时间；冬天晚间温度骤降，记得贴暖宝宝。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d03_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270118T193000
+DTEND;TZID=Asia/Tokyo:20270118T213000
+SUMMARY:[D03] 返回难波 → 焼肉 力丸道顿堀店 黑毛和牛烧肉放题庆功
+LOCATION:焼肉 力丸 なんば道頓堀店 大阪府大阪市中央区道頓堀1-9-1 ベルスードビル4F
+DESCRIPTION:约 18:45 乘 JR 梦咲线转阪神线回难波，19:30/20:00 准时到焼肉 力丸 道顿堀店（周一 16:00–次日 01:00 正常营业，平板中文点单）吃标准/高级和牛烧肉放题庆功！想吃单点老店可换焼肉 多平（周一营业至 21:00）。\n提示：若明日打算把大箱子宅急便寄往东京，今晚回酒店后即可在前台填单问好明早截单时间。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d04_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270119T083000
+DTEND;TZID=Asia/Tokyo:20270119T092000
+SUMMARY:[D04] 方案 A（奈良）或方案 B（岚山）出发（若寄大箱子先在前台办宅急便）
+LOCATION:近鉄奈良駅 奈良県奈良市東向中町29
+DESCRIPTION:前一天晚上四个人投票决定去奈良还是岚山。若决定明天轻装坐新干线，早上出门前在东横 INN 前台办黑猫宅急便把大行李箱寄往东京 Super Hotel（160 尺寸约 3\,160円，次日达）。选奈良线则从近铁大阪难波站坐近铁快速急行（680円，38 分钟直达近铁奈良站）。\n提示：注意坐「近铁」而非 JR！近铁奈良站离奈良公园和东大寺近得多。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d04_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270119T093000
+DTEND;TZID=Asia/Tokyo:20270119T131500
+SUMMARY:[D04] 上午游览 + 午餐（奈良公园/东大寺/釜粋 或 岚山渡月桥/竹林/よしむら）
+LOCATION:東大寺 奈良県奈良市雑司町406-1
+DESCRIPTION:方案 A（奈良）：奈良公园买鹿仙贝喂鹿 → 东大寺大佛殿（冬期 08:00–17:00，成人 800円仅收现金）→ 11:30 到东向商店街吃釜粋现打赞岐乌冬（周二 11:00–15:00 正常营业）。【核对提醒】原列中谷堂周二公休，改顺手买近铁站内大佛布丁！方案 B（岚山）：渡月桥 → 竹林小径 → 天龙寺，11:00 前排嵐山よしむら（平日 11:00–16:00 无休）或嵐山 喜重郎和牛重。\n提示：喂鹿时把纸币、地图、围巾收好，鹿会啃纸！买完仙贝若不想被围攻，举起双手摊开示意没有了。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d04_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270119T141500
+DTEND;TZID=Asia/Tokyo:20270119T174500
+SUMMARY:[D04] 返回大阪 → 梅田 / 黑门市场 / 心斋桥悠闲逛吃比价
+LOCATION:黒門市場 大阪府大阪市中央区日本橋2-4-1
+DESCRIPTION:坐近铁回难波，下午在大阪悠闲逛梅田 / 黑门市场 / 心斋桥吃草莓甜品、看药妆电器价格；大件和药妆留给后三天东京再买，明天坐新干线轻装上阵。\n提示：黑门市场高价海鲜摊尝鲜合买一份即可，超市草莓（淡雪/甘王）性价比更高。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d04_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270119T180000
+DTEND;TZID=Asia/Tokyo:20270119T203000
+SUMMARY:[D04] 大阪关西收官晚餐（串炸达摩 / ときすし寿司 / 道顿堀今井）
+LOCATION:串かつ だるま 道頓堀店 大阪府大阪市中央区道頓堀1-6-8
+DESCRIPTION:关西最后一晚人均 ¥70–95 吃爽！想喝酒撸串选串炸达摩 道顿堀店（周二 11:00–22:30 无休）；想吃平价手握寿司选里难波ときすし 本店（11:00–22:00 无休）；想吃清淡高汤乌冬选道頓堀 今井 本店（1月19日为第3周二正常营业，第4周二才休）。饭后回酒店整理次日退房行李。\n提示：串炸酱汁遵循「禁止二次蘸酱」规则（现在多改用挤瓶更卫生）。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d05_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T091500
+DTEND;TZID=Asia/Tokyo:20270120T095000
+SUMMARY:[D05] 东横 INN 退房 → 御堂筋线赴新大阪站 + 买 551 蓬莱肉包
+LOCATION:新大阪駅 大阪府大阪市淀川区西中島5-16-1
+DESCRIPTION:09:15 前退房（最晚 10:00），从难波坐大阪地铁御堂筋线直达新大阪站（290円，15 分钟）。进新干线检票口前顺手在站内买热乎的 551 蓬莱肉包（2 个 460円）当车上早午餐。行李方案：若大箱三边和超过 160cm，新干线须预约「特大行李放置处附带座席」；或在 Day 4 已用黑猫宅急便（3\,160円）提前寄往上野酒店，今天只背双肩包最轻松！\n提示：御堂筋线新大阪站下车从「中改札」出站上楼即到新干线中央口，电梯指示清晰。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d05_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T100000
+DTEND;TZID=Asia/Tokyo:20270120T123000
+SUMMARY:[D05] 东海道新干线希望号 Nozomi（新大阪 → 东京，选左侧 E 座看富士山）
+LOCATION:東京駅 東京都千代田区丸の内1
+DESCRIPTION:乘 东海道新干线 希望号（のぞみ / Nozomi）赴东京（约 2 小时 25 分，SmartEX 指定席 14\,520円≈¥601，窗口 14\,720円）。选座秘诀：选 7–11 号普通指定席车厢、往东京方向左侧 2 人座 D/E 席（E 座靠窗），发车约 1 小时 35 分–1 小时 50 分经过静冈/新富士站附近时，左侧窗外就是巨大雪顶富士山！SmartEX 取票/刷卡：可在 App 直接把车票绑定到各自的 Suica/ICOCA 卡号直接刷卡过闸（出闸机吐座位小票），或扫二维码在车站紫色/蓝色 SmartEX 取票机取纸票。\n提示：若带 160–250cm 特大行李箱，SmartEX 选座时务必勾选「特大行李席（Oversized Baggage Area）」，免费但未预约带大箱上车会被收 1\,000円。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d05_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T123500
+DTEND;TZID=Asia/Tokyo:20270120T131500
+SUMMARY:[D05] 东京站 → 御徒町 → Super Hotel 上野御徒町寄存行李
+LOCATION:スーパーホテル上野・御徒町 東京都台東区上野5-23-12
+DESCRIPTION:在东京站换乘 JR 山手线或京滨东北线 3 站到御徒町站（160円，6 分钟），南口/北口出站步行 2–4 分钟到 Super Hotel 上野御徒町前台寄存行李（15:00 起可办入住），轻装出发去原宿。\n提示：Super Hotel 退房无需交房卡（密码锁），入住时前台会发一张密码纸，务必拍照存档！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d05_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T133000
+DTEND;TZID=Asia/Tokyo:20270120T152500
+SUMMARY:[D05] 明治神宫 → AFURI 原宿午餐 → 表参道 & 涩谷逛街
+LOCATION:明治神宮 東京都渋谷区代々木神園町1-1
+DESCRIPTION:步行 5 分钟到银座线「上野广小路」站直达表参道（210円，22 分钟），步行逛明治神宫（免费，1 月约 16:20 闭门），顺路在 AFURI 原宿（10:00–23:00 无休）吃柚子盐拉面（1\,190円），再一路逛表参道、涩谷 PARCO（任天堂/宝可梦中心）和潮牌药妆。\n提示：时间紧凑时优先逛神宫南参道→本殿打卡，15:15 前往 Shibuya Scramble Square 14F 入口集合。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d05_s05@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T154000
+DTEND;TZID=Asia/Tokyo:20270120T174000
+SUMMARY:[D05] Shibuya Sky 高空日落 + 夜景（1 月 20 日日落 16:54）
+LOCATION:SHIBUYA SKY 東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア14F
+DESCRIPTION:提前 10 分钟到渋谷 Scramble Square 14F 入口，务必带护照原件核对预约姓名入场！1 月 20 日东京日落为 16:54（日本国立天文台数据），订 15:40–16:00 场可把白昼、富士山剪影、晚霞与东京夜景一次看完。【最新开票规则】官网已改为提前 14 天日本时间 00:00 开售待核实：官网票务页需浏览器打开确认，旧版写的是提前约 1 个月（即 2027-01-06 00:00 JST / 1 月 5 日 23:00 香港新加坡时间抢票），15:00 后日落夜间档线上价 3\,400円（≈¥141）。\n提示：上 46F 露天屋顶前所有背包、帽子、围巾、自拍杆必须存免费/100円退币寄存柜，手机建议挂脖绳。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d05_s06@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T180000
+DTEND;TZID=Asia/Tokyo:20270120T213000
+SUMMARY:[D05] 涩谷炸牛排元村晚餐 → 可选秋叶原夜逛 → 回上野吃鴨to葱夜宵
+LOCATION:牛かつ もと村 渋谷店 東京都渋谷区渋谷3-18-10
+DESCRIPTION:看完夜景下楼步行 3 分钟吃谷歌 4.8★ 牛かつ もと村 涩谷店（11:00–22:00 无休，130g 定食 1\,400–1\,600円）；若精力足可顺路去秋叶原逛动漫电器街（晚餐也可换周三营业的丸五猪排，L.O. 20:00），坐银座线回上野御徒町办入住，睡前步行 3 分钟吃 24 小时营业的らーめん 鴨to葱！\n提示：炸牛排元村在涩谷有分店，排太长可看 Google Maps 附近分店人流。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d06_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270121T071500
+DTEND;TZID=Asia/Tokyo:20270121T080000
+SUMMARY:[D06] 前往富士山集合点（按所选方案：小团 / 巴士 / 包车）
+LOCATION:東京駅 丸の内北口 東京都千代田区丸の内1-9
+DESCRIPTION:方案 1 拼车小团（推荐）：07:15 从御徒町坐 JR 山手线/京滨东北线 3 站到东京站丸之内北口（160円，6 分钟）或新宿西口 Mode Gakuen 集合，通常 07:45–08:00 发车，约 18:30 送回集合点。方案 2 高速巴士自由行：07:00 从御徒町赴新宿站南口 Busta 新宿 4F，乘 07:35 或 07:55 中央高速巴士（网上 2\,000円 / 窗口 2\,200円，约 1h45m），09:20–09:40 抵达河口湖站。方案 3 四人包车：08:00 司机直接到 Super Hotel 上野御徒町门口接送（10 小时至 18:00 回酒店）。\n提示：集合迟到不等人！提前 15 分钟到达集合点，在便利店买热饮和早饭带上车。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d06_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270121T100000
+DTEND;TZID=Asia/Tokyo:20270121T130000
+SUMMARY:[D06] 新仓山浅间公园（忠灵塔）→ 下吉田本町通 → 忍野八海
+LOCATION:新倉山浅間公園 山梨県富士吉田市浅間2-4-1
+DESCRIPTION:上午光线最通透、富士山最不易起云！先登 398 级台阶拍新仓山浅间公园五重塔+富士山经典明信片机位，下山打卡下吉田本町通日川时计店复古街景，随后前往忍野八海看富士山融雪泉池（可买草饼、烤岩鱼垫肚子）。\n提示：河口湖 1 月 −3 ~ 6℃，羽绒服、帽子、暖宝宝都带上；下吉田本町通拍照务必站在人行道内，切勿走到马路中间。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d06_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270121T130000
+DTEND;TZID=Asia/Tokyo:20270121T160000
+SUMMARY:[D06] 河口湖午餐（ほうとう不動 馎饦面）→ 河口湖大石公园
+LOCATION:河口湖 大石公園 山梨県南都留郡富士河口湖町大石2585
+DESCRIPTION:零下天气钻进ほうとう不動（不动馎饦面）或甲州ほうとう 小作（周四 11:00–20:00 均无休），吃一锅热腾腾的味噌南瓜手工馎饦面（1\,380円≈¥57）暖到脚尖！饭后到河口湖大石公园拍湖面富士山全景与买富士伴手礼。巴士自由行指引：河口湖站外 1 号站台乘「河口湖周游巴士红线（Red Line）」，每约 30 分钟一班，坐约 30 分钟到终点 20 号站「河口湖自然生活馆 / 大石公园」（红绿蓝三线 1 日券 1\,500円）。\n提示：巴士方案返程建议预留 16:30–17:00 从河口湖站发车回 Busta 新宿（提前网上锁座，傍晚易满座）。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d06_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270121T183000
+DTEND;TZID=Asia/Tokyo:20270121T213000
+SUMMARY:[D06] 返回东京上野御徒町 → 山家厚切猪排 / 大統領串烧 + 逛堂吉诃德药妆
+LOCATION:とんかつ 山家 御徒町店 東京都台東区上野6-2-6
+DESCRIPTION:约 18:30 回到东京，回御徒町下楼步行 3 分钟吃东京性价比天花板とんかつ 山家 御徒町店（周四 17:00–21:30 无休，里脊猪排定食只要 950円≈¥39！），或去阿美横丁もつ焼き 大統領 支店喝一杯吃炖牛杂烤串。饭后顺路逛上野堂吉诃德、大国/松本清药妆扫货（记好满 5\,000円办理退税登记、留好小票与商品待离境核验）。\n提示：药妆和零食今天可以集中买完，退税商品请单独装好方便后天机场核验。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d07_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270122T085000
+DTEND;TZID=Asia/Tokyo:20270122T100500
+SUMMARY:[D07] 上野/御徒町出发 → JR 上野东京线换横须贺线直达镰仓 + 买江之电一日券
+LOCATION:鎌倉駅 神奈川県鎌倉市小町1-1-1
+DESCRIPTION:不用起太早，从御徒町/上野坐 JR 上野东京线（在东京/品川/大船同方向换 JR 横须贺线，约 65 分钟，刷 Suica 1\,034円 / 纸票 1\,040円）直达镰仓站，出东口或西口江之电售票机先买江之电一日券「のりおりくん」（成人 800円≈¥33）。\n提示：从上野站乘 JR 上野东京线（往热海/小田原方向）坐到「大船」或「户冢」通常可同站台对面换乘横须贺线往久里滨/逗子，直接坐到镰仓！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d07_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270122T101000
+DTEND;TZID=Asia/Tokyo:20270122T114500
+SUMMARY:[D07] 小町通小吃（Giraffa 咖喱面包 + 镰仓茶茶）→ 鹤冈八幡宫
+LOCATION:鶴岡八幡宮 神奈川県鎌倉市雪ノ下2-1-31
+DESCRIPTION:从镰仓站东口拐进小町通边逛边吃：金奖Giraffa 芝士咖喱面包（10:00 开门，450円）+ 镰仓茶茶浓抹茶冰淇淋（10:00 开门，550円），一路走到尽头参拜鹤冈八幡宫（免费），感受古都冬日气场。\n提示：小町通严禁边走边吃，买完小吃请站在店家门口指定区域吃完再走。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d07_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270122T120000
+DTEND;TZID=Asia/Tokyo:20270122T151500
+SUMMARY:[D07] 复古江之电 → 七里滨海景午餐（bills / 珊瑚礁本店）→ 镰仓高校前平交道
+LOCATION:鎌倉高校前駅 踏切 神奈川県鎌倉市腰越1-1-25
+DESCRIPTION:回镰仓站坐复古江之电到七里ヶ浜站（约 15 分钟）吃海景午餐：【周五避坑修正】海边「モアナマカイ珊瑚礁」已改为每周四、五公休！今天周五（1/22）请直接去bills 七里ヶ浜（07:00–21:00 营业，建议官网订 12:30 位），或去正常营业的珊瑚礁 本店（10:30–21:00，周一休）！饭后沿海岸散步并坐江之电 1 站到镰仓高校前打卡灌篮高手海边平交道，1 月晴天常能望见大海对面的雪顶富士山。\n提示：平交道车流极多，现场有保安维护秩序，拍照绝对不要站到行车道上！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d07_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270122T153000
+DTEND;TZID=Asia/Tokyo:20270122T172000
+SUMMARY:[D07] 上江之岛看海上日落（1 月 22 日日落 16:57）+ 熟吻仔鱼盖饭小吃
+LOCATION:江の島 神奈川県藤沢市江の島
+DESCRIPTION:坐江之电到江ノ島站步行跨过弁天桥上岛，可先逛弁财天仲见世通（想吃海鲜推荐周五照常营业的とびっちょ 本店熟吻仔鱼盖饭，1–3 月为生吻仔鱼禁渔期），16:30 前到海边或展望灯台区域看 16:57 湘南海上日落与富士山剪影。\n提示：海边日落后降温极快，看完晚霞即可下岛返程回东京吃告别晚餐。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d07_s05@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270122T173000
+DTEND;TZID=Asia/Tokyo:20270122T211500
+SUMMARY:[D07] 返回东京日本桥/银座 → 告别晚餐「日本橋 海鮮丼 つじ半」+ 最后补货
+LOCATION:日本橋 海鮮丼 つじ半 東京都中央区日本橋3-1-15 久栄ビル1F
+DESCRIPTION:从江之岛步行至湘南单轨或片濑江之岛/藤泽站换 JR 回东京站（约 70 分钟），19:00 抵达日本桥吃超值告别晚餐日本橋 海鮮丼 つじ半（周五 11:00–21:30，L.O. 21:00，梅 1\,350円 / 竹 1\,650円，剩 1/3 淋真鲷高汤变茶泡饭），或银座平替銀座 篝 本店鸡白汤拉面。饭后回上野酒店整理打包明天托运行李。\n提示：今晚收拾行李时注意：充电宝严禁托运（每人最多2个≤160Wh随身带）；所有退税商品放好方便明天在机场托运前核验！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d08_s01@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T090000
+DTEND;TZID=Asia/Tokyo:20270123T111500
+SUMMARY:[D08] 退房寄存行李 → 浅草寺 & 雷门早逛吃三样网红小吃
+LOCATION:浅草寺 雷門 東京都台東区浅草2-3-1
+DESCRIPTION:睡到自然醒吃酒店免费早饭，09:00 前办好退房（最晚 10:00）并将行李寄存在 Super Hotel 前台。走 5 分钟坐银座线直达浅草站（180円，5 分钟），打卡雷门、仲见世通、浅草寺本堂（冬期 06:30–17:00 免费），顺手吃浅草花月堂巨无霸菠萝包（周六 09:00 开，320円）、浅草炸肉饼（10:00 开，350円）和壽々喜園 7 级抹茶冰淇淋（11:00 开，480–680円）。\n提示：周六浅草 10:30 后游客激增，09:15 到可以拍到最清爽的雷门与本堂！
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d08_s02@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T112000
+DTEND;TZID=Asia/Tokyo:20270123T123500
+SUMMARY:[D08] 回上野阿美横丁 / 多庆屋最后补货 → 回酒店取行李
+LOCATION:多慶屋 TAKEYA1 東京都台東区台東4-33-2
+DESCRIPTION:坐银座线回上野（180円，5 分钟），在多庆屋（紫色大楼）或阿美横丁补齐最后一批零食/药妆伴手礼（12:20 前务必结束购物！），12:30 回到 Super Hotel 上野御徒町取回全部行李并做最后装箱检查（留出退税商品在易取位置，充电宝放随身包）。\n提示：若航班在 16:30 前起飞，请把取行李和坐 Skyliner 的时间整体提前 1 小时（确保起飞前 3 小时到机场办新规退税！）。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d08_s03@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T125000
+DTEND;TZID=Asia/Tokyo:20270123T135500
+SUMMARY:[D08] 步行至京成上野站 → 乘京成 Skyliner 直达成田机场（分清 T1 / T2！）
+LOCATION:京成上野駅 東京都台東区上野公園1-60
+DESCRIPTION:12:50 推箱子步行 7 分钟至京成上野站，在售票机/柜台扫电子票换取指定席车票（窗口正价 2\,580円，网购电子票更省），乘约 13:00 或 13:20 班次 Skyliner（每 20 分钟一班，车程 36–41 分钟，全席指定、车门旁有大行李架）。务必看清下车站（先停 T2·3，终点 T1）：• T1 下车（成田空港駅）：香港航空（T1 北翼）、ZIPAIR（T1 北翼）、酷航 Scoot（T1）• T2 下车（空港第2ビル駅）：香港快运 HK Express（T2）、大湾区航空（T2）\n提示：京成上野站 Skyliner 使用专用站台（待核实当天发车站台号，进站看大屏指示），进站前按大屏确认站台与车厢号。
+END:VEVENT
+BEGIN:VEVENT
+UID:step-d08_s04@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T140000
+DTEND;TZID=Asia/Tokyo:20270123T173000
+SUMMARY:[D08] 成田机场新规退税核验（托运前！）→ 值机托运 → 机场告别饭 → 登机回家
+LOCATION:成田国際空港 千葉県成田市三里塚字御料牧場1-1
+DESCRIPTION:【2026年11月新规退税 3 步流程】1. 先核验再托运！千万不要先去航司柜台托运行李，带好护照和装有退税商品的行李，先在出发大厅找海关退税自助机（Customs Tax Refund Kiosk）扫护照，或用手机连机场专用 Wi-Fi Customs_WiFi_For_TaxRefund 打开 Visit Japan Web 在线确认出境。2. 看屏幕结果：绿屏通过即可直接去值机托运；若弹出红屏则推行李到海关人工柜台核查实物。3. 退款方式：海关只负责出境核验不发钱，税款由原购买商家/退税平台退回信用卡、电子钱包或指定窗口。办完托运后：安检前 T1 4F 吃松戸富田麺旦拉面（08:00–20:30）或川豊鳗鱼饭，过安检后（T1/T2 均有）吃寿司 京辰，顺手买白色恋人/Tokyo Banana。香港组与新加坡组各自登机，1 月 24 日周日在家休整！\n提示：日本民航新规：充电宝严禁托运，每人限带最多 2 个且 ≤160Wh，不可放头顶行李架，机舱内禁止使用充电宝给手机充电或给充电宝充电！
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-osaka-in@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T150000
+DTEND;TZID=Asia/Tokyo:20270116T153000
+SUMMARY:【酒店入住】东横 INN 大阪难波（4 晚）
+LOCATION:東横INN大阪なんば 大阪府大阪市中央区難波2-3-9
+DESCRIPTION:TEL: +81-6-7711-1045 | 15:00 起入住，含免费早餐
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-osaka-out@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T091500
+DTEND;TZID=Asia/Tokyo:20270120T094500
+SUMMARY:【酒店退房】东横 INN 大阪难波（最晚 10:00）
+LOCATION:東横INN大阪なんば 大阪府大阪市中央区難波2-3-9
+DESCRIPTION:最晚 10:00 退房，前往新大阪坐新干线
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-tokyo-in@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T150000
+DTEND;TZID=Asia/Tokyo:20270120T153000
+SUMMARY:【酒店入住】Super Hotel 上野御徒町（3 晚）
+LOCATION:スーパーホテル上野・御徒町 東京都台東区上野5-23-12
+DESCRIPTION:TEL: +81-3-5818-9000 | 12:45 先寄存行李，密码纸拍照保存
+END:VEVENT
+BEGIN:VEVENT
+UID:hotel-tokyo-out@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T090000
+DTEND;TZID=Asia/Tokyo:20270123T093000
+SUMMARY:【酒店退房】Super Hotel 上野御徒町（最晚 10:00）
+LOCATION:スーパーホテル上野・御徒町 東京都台東区上野5-23-12
+DESCRIPTION:退房寄存行李后逛浅草，12:30 回酒店取箱
+END:VEVENT
+BEGIN:VEVENT
+UID:flight-sin-kix@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T063000
+DTEND;TZID=Asia/Tokyo:20270116T083000
+SUMMARY:【航班】新加坡组 SIN → KIX（航班号：待填，酷航夜班）
+LOCATION:関西国際空港 T1
+DESCRIPTION:请替换为实际航班号与落地时间，落地 T1 后坐南海空港急行去难波寄存行李
+END:VEVENT
+BEGIN:VEVENT
+UID:flight-hkg-kix@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270116T100000
+DTEND;TZID=Asia/Tokyo:20270116T140000
+SUMMARY:【航班】香港组 HKG → KIX（航班号：待填，乐桃T2/港航T1）
+LOCATION:関西国際空港
+DESCRIPTION:请替换为实际航班号与起落时间；乐桃在 T2、港航在 T1
+END:VEVENT
+BEGIN:VEVENT
+UID:flight-nrt-hkg@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T163000
+DTEND;TZID=Asia/Tokyo:20270123T210000
+SUMMARY:【航班】香港组 NRT → HKG（航班号：待填，港航T1/快运大湾区T2）
+LOCATION:成田国際空港
+DESCRIPTION:请替换为实际航班号；务必先办海关退税核验再托运行李！
+END:VEVENT
+BEGIN:VEVENT
+UID:flight-nrt-sin@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270123T170000
+DTEND;TZID=Asia/Tokyo:20270123T233000
+SUMMARY:【航班】新加坡组 NRT → SIN（航班号：待填，ZIPAIR/酷航 T1）
+LOCATION:成田国際空港 T1
+DESCRIPTION:请替换为实际航班号；ZIPAIR/酷航均在 T1，先退税核验再托运
+END:VEVENT
+BEGIN:VEVENT
+UID:res-hokuto@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270117T173000
+DTEND;TZID=Asia/Tokyo:20270117T190000
+SUMMARY:【订位提醒】京都 大衆すき焼き 北斗（4人位）
+LOCATION:大衆すき焼き 北斗 四条烏丸店 京都府京都市中京区錦小路通烏丸西入占出山町312
+DESCRIPTION:4 人和牛寿喜烧晚餐，订单号：待填
+END:VEVENT
+BEGIN:VEVENT
+UID:res-rikimaru@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270118T200000
+DTEND;TZID=Asia/Tokyo:20270118T214500
+SUMMARY:【订位提醒】大阪 焼肉 力丸 道顿堀店（4人位）
+LOCATION:焼肉 力丸 道頓堀店 大阪府大阪市中央区道頓堀1-9-1
+DESCRIPTION:USJ 庆功烧肉放题，订单号：待填
+END:VEVENT
+BEGIN:VEVENT
+UID:res-shibuyasky@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270120T154000
+DTEND;TZID=Asia/Tokyo:20270120T173000
+SUMMARY:【必到场次】Shibuya Sky 日落场（务必带护照原件！）
+LOCATION:SHIBUYA SKY 東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア14F
+DESCRIPTION:1 月 20 日日落 16:54，提前 10 分钟到 14F 凭护照原件核验入场
+END:VEVENT
+BEGIN:VEVENT
+UID:res-bills@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270122T123000
+DTEND;TZID=Asia/Tokyo:20270122T140000
+SUMMARY:【订位提醒】镰仓 bills 七里ヶ浜（4人位，可选）
+LOCATION:bills 七里ヶ浜 神奈川県鎌倉市七里ガ浜1-1-1
+DESCRIPTION:海景午餐（原珊瑚礁海边店周五公休，备选珊瑚礁本店）
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_visa@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20261214T100000
+DTEND;TZID=Asia/Tokyo:20261214T103000
+SUMMARY:【截止提醒】递交日本单次电子签（仅中国护照需要）
+LOCATION:https://vacations.ctrip.com/visa
+DESCRIPTION:香港特区护照/BNO及新加坡护照免签90天；持中国护照（含香港居民）须提前办签，准备护照、在职证明和流水，预留 2–3 周出签\n链接：https://vacations.ctrip.com/visa
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】递交日本单次电子签（仅中国护照需要）
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_hotels@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20261214T100000
+DTEND;TZID=Asia/Tokyo:20261214T103000
+SUMMARY:【截止提醒】订好两家可免费取消的酒店
+LOCATION:https://www.booking.com/searchresults.zh-cn.html?ss=Toyoko+Inn+Osaka+Namba&checkin=2027-01-16&checkout=2027-01-20&group_adults=4&no_rooms=2
+DESCRIPTION:大阪东横 INN 难波 1/16–20（4 晚）、东京 Super Hotel 上野御徒町 1/20–23（3 晚），每晚一间大床加一间双床\n链接：https://www.booking.com/searchresults.zh-cn.html?ss=Toyoko+Inn+Osaka+Namba&checkin=2027-01-16&checkout=2027-01-20&group_adults=4&no_rooms=2
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】订好两家可免费取消的酒店
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_flights@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20261218T100000
+DTEND;TZID=Asia/Tokyo:20261218T103000
+SUMMARY:【截止提醒】四个人一起出「阪进东出」机票
+LOCATION:https://www.google.com/travel/flights?q=Flights+from+HKG+to+KIX+on+2027-01-16
+DESCRIPTION:香港组搜 HKG→KIX / NRT→HKG；新加坡朋友订酷航飞关西 + ZIPAIR/酷航成田返程（核对好 T1/T2 航站楼）\n链接：https://www.google.com/travel/flights?q=Flights+from+HKG+to+KIX+on+2027-01-16
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】四个人一起出「阪进东出」机票
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_usj@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20261222T100000
+DTEND;TZID=Asia/Tokyo:20261222T103000
+SUMMARY:【截止提醒】买 1 月 18 日（周一）环球影城门票
+LOCATION:https://www.usj.co.jp/web/en/us/tickets
+DESCRIPTION:动态定价（淡季工作日约 8\,400–8\,900円起），越早买越稳，买完提前绑定进 USJ 官方 App\n链接：https://www.usj.co.jp/web/en/us/tickets
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】买 1 月 18 日（周一）环球影城门票
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_fuji@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20261228T100000
+DTEND;TZID=Asia/Tokyo:20261228T103000
+SUMMARY:【截止提醒】预订 1 月 21 日富士山行程（拼车小团 / 巴士 / 包车）
+LOCATION:https://www.klook.com/zh-CN/activity/13289-mt-fuji-day-tour-tokyo/
+DESCRIPTION:4 人投票确定方案：拼车小团（¥320）/ Busta 新宿高速巴士（2\,000円/程）/ 四人包车（¥720）\n链接：https://www.klook.com/zh-CN/activity/13289-mt-fuji-day-tour-tokyo/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】预订 1 月 21 日富士山行程（拼车小团 / 巴士 / 包车）
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_dining@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270103T100000
+DTEND;TZID=Asia/Tokyo:20270103T103000
+SUMMARY:【截止提醒】预约 3 家餐厅 4 人位（北斗寿喜烧 + 力丸烧肉 + bills）
+LOCATION:https://billsjapan.com/en/shichirigahama
+DESCRIPTION:锁定 1/17 京都北斗和牛寿喜烧、1/18 难波力丸烧肉放题（20:00）、1/22 镰仓七里滨 bills（珊瑚礁海边店周五公休）\n链接：https://billsjapan.com/en/shichirigahama
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】预约 3 家餐厅 4 人位（北斗寿喜烧 + 力丸烧肉 + bills）
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_shibuya@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270105T100000
+DTEND;TZID=Asia/Tokyo:20270105T103000
+SUMMARY:【截止提醒】抢 1 月 20 日 Shibuya Sky 15:40 日落场（提前 14 天！）
+LOCATION:https://www.shibuya-scramble-square.com/sky/ticket/
+DESCRIPTION:官网提前 14 天 00:00 JST 开售（即 2027-01-06 00:00 JST = 1/5 23:00 HKT/SGT），日落场 3\,400円，填写与护照完全一致的姓名\n链接：https://www.shibuya-scramble-square.com/sky/ticket/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】抢 1 月 20 日 Shibuya Sky 15:40 日落场（提前 14 天！）
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_esim@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270110T100000
+DTEND;TZID=Asia/Tokyo:20270110T103000
+SUMMARY:【截止提醒】流量卡 eSIM、交通卡 Suica/ICOCA 和日元现金
+DESCRIPTION:买 8 天日本 eSIM；iPhone 在 Apple 钱包开 Suica，非日版安卓落地关西机场买实体 ICOCA；四人合换 3–4 万日元现金\n链接：
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】流量卡 eSIM、交通卡 Suica/ICOCA 和日元现金
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_skyliner@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270112T100000
+DTEND;TZID=Asia/Tokyo:20270112T103000
+SUMMARY:【截止提醒】买京成 Skyliner 电子票 + SmartEX 新干线锁 E 座
+LOCATION:https://smart-ex.jp/en/
+DESCRIPTION:SmartEX 订 1/20 新大阪→东京希望号左侧 E 座（14\,520円）；网购 1/23 京成上野→成田 Skyliner 电子票\n链接：https://smart-ex.jp/en/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】买京成 Skyliner 电子票 + SmartEX 新干线锁 E 座
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:deadline-bk_apps@jp2027.local
+DTSTAMP:20261207T100000Z
+DTSTART;TZID=Asia/Tokyo:20270114T100000
+DTEND;TZID=Asia/Tokyo:20270114T103000
+SUMMARY:【截止提醒】装好 App + 填 Visit Japan Web + 下载 Google 离线包
+LOCATION:https://services.digital.go.jp/visit-japan-web/
+DESCRIPTION:Google Maps 离线地图、Google 翻译日语离线包、USJ 官方 App、Visit Japan Web 入境及退税二维码、Google Drive 证件离线文件夹\n链接：https://services.digital.go.jp/visit-japan-web/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:【截止提醒】装好 App + 填 Visit Japan Web + 下载 Google 离线包
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
